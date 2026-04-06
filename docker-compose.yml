@@ -1,0 +1,63 @@
+services:
+  # Инстанс 1 (Клиент A)
+  unaa-instance-1:
+    build:
+      context: ../Unaa_instance_4
+      dockerfile: Dockerfile
+    container_name: unaa-instance-1
+    ports:
+      - "3001:3000"
+    env_file:
+      - ./instances/instance_1/.env
+    restart: unless-stopped
+    networks:
+      - unaa-network
+
+  # Инстанс 2 (Клиент B)
+  unaa-instance-2:
+    build:
+      context: ../Unaa_instance_4
+      dockerfile: Dockerfile
+    container_name: unaa-instance-2
+    ports:
+      - "3002:3000"
+    env_file:
+      - ./instances/instance_2/.env
+    restart: unless-stopped
+    networks:
+      - unaa-network
+
+  # Инстанс 3 (Клиент C)
+  unaa-instance-3:
+    build:
+      context: ../Unaa_instance_4
+      dockerfile: Dockerfile
+    container_name: unaa-instance-3
+    ports:
+      - "3003:3000"
+    env_file:
+      - ./instances/instance_3/.env
+    restart: unless-stopped
+    networks:
+      - unaa-network
+
+networks:
+  unaa-network:
+    driver: bridge
+
+# Использование:
+#
+# Запустить все инстансы:
+#   docker-compose up -d
+#
+# Запустить только один инстанс:
+#   docker-compose up -d unaa-instance-1
+#
+# Посмотреть логи:
+#   docker-compose logs -f unaa-instance-1
+#
+# Остановить все:
+#   docker-compose down
+#
+# Пересобрать и запустить:
+#   docker-compose up -d --build
